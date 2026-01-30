@@ -1,0 +1,244 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variables de color */
+:root {
+    --rojo: #b22222;
+    --amarillo: #f4c430;
+    --marron: #4e342e;
+    --blanco: #ffffff;
+    --gris: #f5f5f5;
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--marron);
+    background-color: var(--gris);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #fcf951, #ffa600);
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+
+.slogan {
+    font-weight: 300;
+}
+
+/* Hero */
+.hero {
+    background-image: url("images/hamburguesa-Hero.jpeg");
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    background-color: rgba(250, 248, 248, 0.258);
+    color: var(--blanco);
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#logo-header {
+    border-radius: 10px;
+}
+
+/* Menú */
+.menu {
+    padding: 4rem 0;
+}
+
+.menu h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--rojo);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.menu-item {
+    background-color: var(--blanco);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+
+.menu-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+
+.menu-item h3 {
+    margin-bottom: 0.5rem;
+}
+
+.menu-item span {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--rojo);
+}
+
+/* Nosotros */
+.about {
+    background-color: var(--amarillo);
+    padding: 4rem 0;
+}
+
+.about h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Contacto */
+/* Sección Contacto con imagen de fondo */
+.contact {
+    position: relative;
+    padding: 4rem 1rem;
+    min-height: 40vh;
+    background-image: url("images/payaso.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    width: 100%; /* asegurar que ocupa todo el ancho */
+    overflow: hidden; /* evitar que se vea cualquier “desbordamiento” */
+}
+
+/* Capa oscura encima de la imagen para que el texto se vea */
+.contact::before {
+    content: "";
+    position: absolute;
+    inset: 0; /* top:0; right:0; bottom:0; left:0; */
+    background-color: rgba(0, 0, 0, 0.5); /* oscurece la imagen */
+    z-index: 1;
+}
+
+/* Contenido dentro de la sección */
+.contact > * {
+    position: relative; /* para que quede sobre la capa oscura */
+    color: white;       /* texto legible */
+    text-align: center;
+    max-width: 600px;
+    z-index: 2;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+    .contact {
+        padding: 3rem 1rem;
+    }
+}
+
+
+.contact h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.contact ul {
+    list-style: none;
+    text-align: center;
+}
+
+.contact li {
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--marron);
+    color: var(--blanco);
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+
+
+.socials {
+    margin: 1rem 0;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.socials img {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.socials a:hover img {
+    transform: scale(1.2);
+    opacity: 0.8;
+}
+
+
+
+.socials a {
+    color: var(--amarillo);
+    margin: 0 0.5rem;
+    text-decoration: none;
+}
+
+.socials a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero {
+        height: 40vh;
+    }
+
+    .hero-content {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo {
+        max-width: 220px;
+    }
+}
